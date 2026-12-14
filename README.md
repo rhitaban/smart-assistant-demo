@@ -8,6 +8,14 @@ Smart Assistant is a voice-enabled Windows assistant for looking up answers in P
 
 ![Smart Assistant PDF RAG tab with the E04 result and a citation to page 1](pdf-rag-result.jpg)
 
+**Live weather lookup for Panaji**
+
+![Smart Assistant showing current weather for Panaji in the Assistant tab](weather-tool-demo.png)
+
+**Image understanding**
+
+![Smart Assistant describing the contents of an uploaded motorcycle photo](image-understanding-demo.png)
+
 ## Try the example
 
 Open the [fictional equipment guide](sample-equipment-guide.pdf) and try the question below in the **PDF RAG** tab.
@@ -18,7 +26,7 @@ Page 1 says that the sample unit reports E04 when airflow stays below the config
 
 ## What it does
 
-- **Voice in both tabs.** Stop recording to transcribe and send the request automatically. The browser reads the reply aloud. Dictation supports English, Hindi, and Bengali.
+- **Voice in both tabs.** Stop recording to transcribe and send the request automatically. The browser reads the reply aloud. The default Vosk configuration supports English and Hindi dictation.
 - **PDF question answering.** Upload a PDF, follow chunking and embedding progress, then ask a question and open the cited page.
 - **Tool and model routing.** GPT‑OSS 20B handles chat and tool selection. Qwen handles image questions and takes over if the primary model request fails. Available tools include webcam capture, OCR, and PDF export.
 
@@ -26,7 +34,7 @@ Page 1 says that the sample unit reports E04 when airflow stays below the config
 
 ```mermaid
 flowchart LR
-    A["Microphone"] --> STT["Local Faster Whisper"]
+    A["Microphone"] --> STT["Local Vosk"]
     STT --> P["GPT-OSS voice cleanup"]
     B["Typed request"] --> R["FastAPI and LangGraph"]
     P --> R
